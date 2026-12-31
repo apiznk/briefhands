@@ -1,0 +1,1120 @@
+/* Briefhands v6 Signing Frame, applied 21 Dec 2026.
+   Functional colour v4 meanings unchanged: turquoise sign only, navy
+   primary, yellow attention, amber Check, green Confirmed or Done,
+   red Recording and Risk, black white caption result. Focus is one
+   clear navy outline. Spacing scale 4 8 12 16 24 32 40 56. Radius
+   has three levels: 14 for everything tappable, 18 for containers,
+   pill only for the next main action and floating process menu. Small
+   tags stay 6 and the desktop progress strip stays square. Shadow
+   only on the floating process menu. */
+:root {
+  color-scheme: light;
+  --paper: #f7f3ec;
+  --surface: #ffffff;
+  --mist: #eee9df;
+  --mist-hover: #e4ddcf;
+  --stone: #6f675c;
+  --slate: #5c554b;
+  --ink: #1d3557;
+  --ink-dark: #16283f;
+  --ink-soft: #46586e;
+  --turquoise: #0e9594;
+  --turquoise-dark: #076b6a;
+  --yellow: #f2b705;
+  --amber: #9a5b00;
+  --amber-bg: #fff3cd;
+  --green: #146c2e;
+  --green-bg: #eaf4ec;
+  --red: #b3261e;
+  --red-dark: #7a1610;
+  --red-bg: #fff7f7;
+  --black: #111111;
+  --video: #202124;
+  --line: #6f675c;
+  --selected: #eee9df;
+  --chip-hover: #e9f5f4;
+  --disabled: #6b7787;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 40px; --s8: 56px;
+  --r-tag: 6px; --r-tap: 14px; --r-container: 18px; --r-pill: 999px;
+  --shadow-float: 0 16px 40px rgba(29, 53, 87, 0.18);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-bottom: 128px; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0 auto; max-width: 880px;
+  padding: var(--s6) var(--s5) var(--s7);
+  line-height: 1.5; color: var(--ink); background: var(--paper);
+  font-size: 17px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* One left work axis: brand, mode, title, content, action. */
+header { margin-bottom: var(--s5); }
+.brand { display: flex; align-items: center; gap: var(--s3); min-height: 64px; }
+.brand-mark {
+  width: 64px; height: 64px; flex: none; display: block;
+  object-fit: contain; border-radius: 0;
+}
+h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.wordmark-brief { color: var(--ink); }
+.wordmark-hands { color: var(--turquoise-dark); }
+.tagline { font-size: 17px; font-weight: 700; margin: var(--s3) 0 0; }
+.limits { color: var(--slate); font-size: 15px; margin: var(--s1) 0 0; }
+.mode-line {
+  color: var(--turquoise-dark); font-size: 14px; font-weight: 800;
+  margin: var(--s4) 0 0;
+}
+.step-line {
+  color: var(--turquoise-dark); font-size: 14px; font-weight: 800;
+  margin: 0 0 var(--s2);
+}
+h2 {
+  font-size: clamp(32px, 6vw, 44px); line-height: 1.08;
+  letter-spacing: -0.03em; font-weight: 800; margin: 0;
+}
+h3 { font-size: 22px; line-height: 1.25; margin: var(--s5) 0 var(--s2); }
+.lede { color: var(--ink-soft); font-size: 19px; margin: var(--s4) 0 0; max-width: 640px; }
+.hint, .privacy, footer, .template-line { color: var(--ink-soft); }
+.hint { margin: var(--s3) 0 var(--s4); }
+section { margin: var(--s6) 0 0; scroll-margin-bottom: 128px; }
+button {
+  font: inherit; font-weight: 800; min-height: 56px;
+  padding: var(--s3) var(--s5);
+  border-radius: var(--r-tap); border: 2px solid var(--ink);
+  background: var(--ink); color: #fff; cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--ink-dark); }
+button:disabled {
+  background: var(--disabled); border-color: var(--disabled); color: #fff;
+  cursor: not-allowed;
+}
+button.secondary { background: var(--surface); color: var(--ink); border-color: var(--stone); }
+button.secondary:hover:not(:disabled) { background: var(--mist); }
+button.danger {
+  background: var(--surface); color: var(--red); border-color: var(--red);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+}
+button.danger:hover:not(:disabled) { background: var(--red-bg); }
+.stop-icon { width: 16px; height: 16px; flex: none; background: var(--red); border-radius: 3px; }
+.big-action { min-height: 64px; font-size: 18px; border-radius: var(--r-pill); padding-inline: var(--s6); }
+.big-action.secondary, .big-action.danger { border-radius: var(--r-tap); }
+:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 3px;
+}
+label { display: block; font-weight: 800; margin: var(--s5) 0 0; }
+input[type="text"], textarea {
+  width: 100%; min-height: 60px; font: inherit; font-size: 18px;
+  padding: var(--s3) var(--s4); margin-top: var(--s2);
+  border: 2px solid var(--ink-soft); border-radius: var(--r-tap);
+  background: var(--surface); color: var(--ink);
+}
+textarea#draftBody {
+  background: var(--black); border-color: var(--black); color: #fff;
+  caret-color: #fff; line-height: 1.6; border-radius: var(--r-tap);
+}
+.row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s4); }
+video {
+  width: 100%; max-height: 400px; margin-top: var(--s4);
+  border-radius: var(--r-container); background: var(--video); display: block;
+}
+
+/* Process tabs: locked in order, never free navigation. Desktop is a
+   quiet progress strip on the left axis. */
+.tabbar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin: var(--s5) 0 0;
+  border-top: 2px solid var(--mist); border-bottom: 2px solid var(--mist);
+}
+.tab {
+  min-height: 60px; display: flex; align-items: center; justify-content: flex-start;
+  gap: var(--s2); padding: var(--s2) var(--s4);
+  background: transparent; color: var(--slate);
+  border: 0; border-radius: 0; font-size: 15px; text-align: left;
+}
+.tab + .tab { border-left: 2px solid var(--mist); }
+.tab:hover:not(:disabled) { background: var(--mist); color: var(--ink); }
+.tab .tab-icon { font-weight: 800; line-height: 1; }
+.tab .tab-icon:empty { display: none; }
+.tab .tab-label { font-weight: 800; line-height: 1.15; }
+.tab .tab-state { font-size: 13px; font-weight: 700; line-height: 1.15; }
+.tab.active { background: var(--ink); color: #fff; }
+.tab.active:hover:not(:disabled) { background: var(--ink-dark); color: #fff; }
+.tab.done { background: var(--green-bg); color: var(--green); }
+.tab.locked, .tab:disabled {
+  background: transparent; color: var(--slate);
+  opacity: 0.62; cursor: not-allowed;
+}
+
+/* Sign doors sit directly on the warm ground, no card in card.
+   Turquoise corners are the signing frame, sign only. */
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s6); }
+.door {
+  position: relative; min-height: 232px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: space-between; gap: var(--s5); text-align: left;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: var(--r-container);
+  padding: var(--s5);
+}
+.door::before, .door::after {
+  content: ""; position: absolute; width: 34px; height: 34px;
+  border-color: var(--turquoise); border-style: solid; pointer-events: none;
+}
+.door::before { top: 12px; left: 12px; border-width: 4px 0 0 4px; border-top-left-radius: 12px; }
+.door::after { right: 12px; bottom: 12px; border-width: 0 4px 4px 0; border-bottom-right-radius: 12px; }
+.door:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.door-icon { margin-left: var(--s4); margin-top: var(--s3); }
+.door-icon svg { width: 64px; height: 64px; display: block; }
+.door-copy { display: block; }
+.door-label { display: block; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.door-hint { display: block; color: var(--ink-soft); font-size: 16px; font-weight: 500; margin-top: var(--s1); }
+.door:hover .door-hint { color: #fff; }
+
+.sample-copy { margin-right: auto; }
+.sample-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; }
+.sample-copy p { margin: var(--s1) 0 0; color: var(--ink-soft); font-size: 15px; }
+
+.privacy-status {
+  display: flex; align-items: center; gap: var(--s2);
+  font-weight: 700; color: var(--ink-soft); margin: var(--s4) 0;
+}
+.privacy-status .lock { color: var(--ink); flex: none; }
+.privacy-status .lock svg { width: 22px; height: 22px; display: block; }
+
+/* Camera signing space. Shadow only on controls over video. */
+.camera-wrap {
+  position: relative; margin-top: var(--s4);
+  border: 3px solid var(--turquoise); border-radius: var(--r-container);
+  overflow: hidden; background: var(--video);
+}
+.camera-wrap video { margin-top: 0; border-radius: 0; }
+.silhouette {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8));
+}
+.rec-badge {
+  position: absolute; top: var(--s4); left: var(--s4);
+  display: flex; align-items: center; gap: var(--s2);
+  background: #fff; color: var(--red-dark); font-weight: 800;
+  padding: var(--s2) var(--s3); border-radius: var(--r-tag);
+}
+.rec-dot {
+  width: 14px; height: 14px; flex: none; border-radius: 50%;
+  background: var(--red); animation: recording-pulse 1.2s ease-in-out infinite;
+}
+@keyframes recording-pulse { 50% { opacity: 0.35; } }
+.frame-hint { font-weight: 700; margin: var(--s3) 0 var(--s1); }
+.light-hint { font-weight: 800; margin: var(--s1) 0; min-height: 1.5em; }
+.light-hint.good::before { content: "\2713  "; }
+.light-hint.bad { color: var(--amber); }
+.light-hint.bad::before { content: "\25B2  Check: "; }
+.record-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-top: var(--s3); }
+.timer-wrap { position: relative; width: 72px; height: 72px; flex: none; }
+.timer-ring { width: 72px; height: 72px; transform: rotate(-90deg); }
+.timer-track { fill: none; stroke: var(--mist); stroke-width: 6; }
+.timer-progress {
+  fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round;
+  stroke-dasharray: 169.6; stroke-dashoffset: 169.6;
+}
+.timer-text {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.calm-panel {
+  border: 2px solid var(--stone); border-radius: var(--r-container);
+  padding: var(--s6); margin-top: var(--s4); background: var(--surface);
+}
+.calm-panel p { font-size: 19px; font-weight: 700; margin: var(--s2) 0; }
+.calm-icon svg { width: 56px; height: 56px; color: var(--slate); display: block; }
+
+/* Transcript. Source is plain text, Check keeps its tag. */
+.source-line { color: var(--turquoise-dark); font-size: 14px; font-weight: 800; margin: var(--s4) 0 0; }
+.banner {
+  background: var(--amber-bg); border: 2px solid var(--amber); color: var(--ink);
+  border-radius: var(--r-container); padding: var(--s4); margin: var(--s4) 0; font-weight: 800;
+}
+#liveError p { margin: 0 0 var(--s3); font-weight: 700; }
+.warn-inline { color: var(--amber); }
+.chips { display: grid; gap: var(--s3); margin: var(--s4) 0 var(--s5); }
+.chip {
+  display: flex; align-items: center; gap: var(--s3); text-align: left;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--stone); border-left: 6px solid var(--turquoise);
+  border-radius: var(--r-tap); padding: var(--s3) var(--s4);
+  min-height: 64px; width: 100%; font-weight: 650;
+}
+.chip:hover:not(:disabled) { background: var(--chip-hover); }
+.chip.low { background: var(--amber-bg); border-color: var(--amber); border-left-color: var(--yellow); }
+.chip-hand { color: var(--turquoise-dark); flex: none; }
+.chip-hand svg { width: 28px; height: 28px; display: block; }
+.chip .chip-text { flex: 1; font-size: 18px; }
+.chip .chip-warn { color: var(--amber); font-size: 22px; flex: none; }
+.chip .chip-check-label {
+  flex: none; font-weight: 800; color: var(--ink); background: var(--yellow);
+  border-radius: var(--r-tag); padding: var(--s1) var(--s2); font-size: 14px;
+}
+.chip .chip-conf { flex: none; color: var(--slate); font-weight: 700; font-size: 14px; }
+.chip .chip-edit { flex: none; color: var(--ink); }
+.chip .chip-edit svg { width: 24px; height: 24px; display: block; }
+.chip-edit-row { display: flex; gap: var(--s2); align-items: stretch; }
+.chip-edit-row input { flex: 1; margin-top: 0; min-height: 64px; font-size: 18px; }
+
+/* Fact cards: one fact, one confirm. Flat, no shadow. */
+.fact {
+  border: 2px solid var(--stone); border-radius: var(--r-container);
+  padding: var(--s5); margin: var(--s4) 0; background: var(--surface);
+}
+.fact.confirmed { border-color: var(--green); background: var(--green-bg); }
+/* Hybrid behavior boxes: refuse-honest and ask-clarification. */
+.refuse-box, .clarify-box {
+  border: 2px solid var(--amber); border-radius: var(--r-container);
+  background: var(--amber-bg); padding: var(--s5); margin: var(--s4) 0;
+  font-weight: 700;
+}
+.refuse-box { border-color: var(--red); background: var(--red-bg); color: var(--red-dark); }
+.clarify-box p { margin: 0 0 var(--s2); font-weight: 800; }
+.clarify-box ul { margin: 0; padding-left: var(--s5); }
+.fact .fact-q { font-weight: 800; font-size: 20px; line-height: 1.25; margin: 0; }
+.fact .risk {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  background: var(--red-bg); color: var(--red-dark); font-weight: 800;
+  border: 2px solid var(--red); border-radius: var(--r-tag);
+  padding: var(--s1) var(--s2); margin: var(--s3) 0 0; font-size: 14px;
+}
+.fact .risk svg { width: 20px; height: 20px; flex: none; }
+.fact input[type="text"] { font-size: 18px; background: var(--mist); }
+.fact-choices { margin: var(--s4) 0 0; }
+.fact-choices-label { font-weight: 800; margin: 0 0 var(--s2); font-size: 14px; color: var(--slate); }
+.fact-choice-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.fact-choice {
+  flex: 1 1 auto; min-height: 60px; min-width: 104px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--s1); padding: var(--s3) var(--s4);
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--stone); border-radius: var(--r-tap);
+}
+.fact-choice:hover:not(:disabled) { background: var(--mist); }
+.fact-choice[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fact-choice[aria-pressed="true"]:hover:not(:disabled) { background: var(--ink-dark); }
+.fact-choice.custom { border-style: dashed; }
+.fact-choice-name { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.fact-choice-selected { font-size: 13px; font-weight: 800; line-height: 1.2; min-height: 16px; }
+.confirm-btn {
+  width: 100%; margin-top: var(--s5); min-height: 68px; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; gap: var(--s2);
+  border-radius: var(--r-tap);
+}
+.confirm-btn svg { width: 28px; height: 28px; flex: none; }
+.confirm-btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
+.confirm-btn[aria-pressed="true"]:hover:not(:disabled) { background: var(--green); }
+.gate { font-weight: 800; min-height: 1.5em; font-size: 17px; margin: var(--s5) 0 var(--s4); }
+.gate svg { width: 24px; height: 24px; display: inline-block; vertical-align: -5px; margin-right: var(--s2); }
+.gate.bad { color: var(--amber); }
+.gate.good { color: var(--green); }
+#factCheck.risk { color: var(--red-dark); }
+
+/* Tone choices. */
+.tone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin: var(--s5) 0; }
+.tone-btn {
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--stone); border-radius: var(--r-tap);
+  padding: var(--s4); text-align: left; min-height: 112px;
+  display: flex; flex-direction: column; gap: var(--s1); align-items: flex-start;
+}
+.tone-btn:hover:not(:disabled) { background: var(--mist); }
+.tone-btn[aria-pressed="true"] { border: 3px solid var(--ink); background: var(--mist); }
+.tone-name { font-size: 19px; font-weight: 800; }
+.tone-selected { font-weight: 800; font-size: 14px; }
+.tone-example { font-weight: 500; color: var(--ink-soft); font-style: italic; }
+
+.clear {
+  background: var(--surface); color: var(--ink); border-color: var(--ink);
+  margin: var(--s7) 0 0; min-height: 60px;
+  display: inline-flex; align-items: center; gap: var(--s2);
+}
+.clear:hover:not(:disabled) { background: var(--mist); }
+footer { margin-top: var(--s7); padding-top: var(--s5); border-top: 2px solid var(--mist); font-size: 14px; }
+
+/* Please wait: honest indeterminate status, no invented percent. */
+.wait-panel { padding-top: var(--s7); }
+.wait-line { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s7); max-width: 560px; }
+.wait-dot {
+  width: 18px; height: 18px; flex: none; border-radius: 50%;
+  background: var(--turquoise); animation: wait-breathe 1.6s ease-in-out infinite;
+}
+.wait-bar { flex: 1; height: 8px; border-radius: var(--r-tag); background: var(--mist); overflow: hidden; }
+.wait-bar span {
+  display: block; width: 38%; height: 100%; border-radius: var(--r-tag);
+  background: var(--turquoise); animation: wait-travel 1.8s ease-in-out infinite alternate;
+}
+.wait-stages {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3);
+  margin-top: var(--s4); max-width: 560px;
+  color: var(--slate); font-size: 14px; font-weight: 700;
+}
+.wait-stages .now { color: var(--ink); }
+.wait-note {
+  margin: var(--s6) 0 0; padding-top: var(--s4);
+  border-top: 2px solid var(--mist); color: var(--ink-soft); max-width: 560px;
+}
+@keyframes wait-breathe { 50% { transform: scale(0.72); opacity: 0.55; } }
+@keyframes wait-travel { from { transform: translateX(-35%); } to { transform: translateX(190%); } }
+
+/* Tablet and small laptop: same axis, doors stay side by side
+   until content says otherwise. */
+@media (max-width: 760px) {
+  body { padding: var(--s5) var(--s4) var(--s7); }
+  .doors { grid-template-columns: 1fr; }
+  .door { min-height: 176px; }
+  .tone-grid { grid-template-columns: 1fr; }
+  .tab { padding-inline: var(--s2); flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+}
+
+/* Phone: floating process menu in thumb reach, safe area, and
+   content reserves room so the last action clears the menu. */
+@media (max-width: 700px) {
+  body { padding-bottom: 8.5rem; }
+  main { padding-bottom: 2rem; }
+  .tabbar {
+    position: fixed; left: var(--s4); right: var(--s4);
+    bottom: max(var(--s4), env(safe-area-inset-bottom));
+    z-index: 20; padding: var(--s1);
+    background: rgba(255, 255, 255, 0.97);
+    border: 2px solid var(--stone); border-radius: var(--r-pill);
+    box-shadow: var(--shadow-float);
+  }
+  .tab {
+    min-height: 60px; border: 0; border-radius: var(--r-pill);
+    padding: var(--s2) var(--s1);
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 0;
+  }
+  .tab + .tab { border-left: 0; }
+  .tab.active { border: 0; }
+  .tab.done { border: 0; }
+  .tab .tab-label { font-size: 15px; }
+  .tab .tab-state { display: inline; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  h2 { font-size: 34px; }
+  .door { padding: var(--s4); }
+  .door-icon { margin-left: var(--s2); }
+  .door-icon svg { width: 52px; height: 52px; }
+  .fact { padding: var(--s4); }
+  .fact-choice { min-width: 92px; padding-inline: var(--s2); }
+  .chip { flex-wrap: wrap; }
+  .chip .chip-text { flex: 1 1 150px; }
+  .row .big-action { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot, .wait-dot, .wait-bar span { animation: none; }
+  .wait-bar span { width: 100%; opacity: 0.45; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+#copyBtn:disabled, #downloadBtn:disabled {
+  background: var(--disabled); border-color: var(--disabled); color: #fff;
+  cursor: not-allowed;
+}
+
+/* IsyaratMail layout borrowings, applied 21 Dec 2026: structured
+   header panel with a real text size control, a quick sample template
+   panel with clear labels, and tap a contact recipient choices.
+   Briefhands flow, colours, radius levels, and floating tab stay v6. */
+:root { --text-scale: 1; }
+body { font-size: calc(17px * var(--text-scale)); }
+h2 { font-size: calc(clamp(32px, 6vw, 44px) * var(--text-scale)); }
+.lede { font-size: calc(19px * var(--text-scale)); }
+.tagline { font-size: calc(17px * var(--text-scale)); }
+.limits { font-size: calc(15px * var(--text-scale)); }
+.door-label { font-size: calc(26px * var(--text-scale)); }
+.door-hint { font-size: calc(16px * var(--text-scale)); }
+input[type="text"], textarea { font-size: calc(18px * var(--text-scale)); }
+.chip .chip-text { font-size: calc(18px * var(--text-scale)); }
+.fact .fact-q { font-size: calc(20px * var(--text-scale)); }
+.fact-choice-name { font-size: calc(17px * var(--text-scale)); }
+.tone-name { font-size: calc(19px * var(--text-scale)); }
+.big-action { font-size: calc(18px * var(--text-scale)); }
+
+.app-header {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: var(--s4);
+  background: var(--surface); border: 2px solid var(--mist);
+  border-radius: var(--r-container); padding: var(--s5);
+}
+.header-main { min-width: min(100%, 320px); flex: 1; }
+.text-size { flex: none; }
+.text-size-label {
+  display: block; font-size: 13px; font-weight: 800; color: var(--slate);
+  margin-bottom: var(--s1);
+}
+.text-size-control {
+  display: flex; align-items: center; gap: var(--s1);
+  background: var(--mist); border: 2px solid var(--mist);
+  border-radius: var(--r-tap); padding: var(--s1);
+}
+.text-size-control button {
+  min-height: 48px; min-width: 52px; padding: var(--s2) var(--s3);
+  background: var(--surface); color: var(--ink); border-color: transparent;
+}
+.text-size-control button:hover:not(:disabled) { background: var(--surface); border-color: var(--ink); }
+.text-size-control button:disabled { background: var(--mist); color: var(--disabled); border-color: transparent; }
+#textSizeValue {
+  min-width: 52px; text-align: center; font-size: 14px; font-weight: 800;
+  color: var(--slate); font-variant-numeric: tabular-nums;
+}
+
+.sample-panel {
+  margin-top: var(--s6); background: var(--surface);
+  border: 2px solid var(--mist); border-radius: var(--r-container);
+  padding: var(--s5);
+}
+.panel-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--s4);
+}
+.panel-tag {
+  flex: none; font-size: 13px; font-weight: 800; color: var(--turquoise-dark);
+  background: var(--chip-hover); border-radius: var(--r-tag);
+  padding: var(--s1) var(--s2);
+}
+.quick-templates {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3); margin-top: var(--s4);
+}
+.quick-template {
+  min-height: 96px; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; gap: var(--s1);
+  text-align: left; background: var(--surface); color: var(--ink);
+  border: 2px solid var(--stone); border-radius: var(--r-tap);
+  padding: var(--s4);
+}
+.quick-template:hover:not(:disabled) { background: var(--mist); }
+.quick-template[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.quick-template-name { font-size: calc(17px * var(--text-scale)); font-weight: 800; line-height: 1.2; }
+.quick-template-hint { font-size: 14px; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }
+.quick-template[aria-pressed="true"] .quick-template-hint { color: #fff; }
+/* Recipient choices read as contacts to tap, not a form field. */
+.contact-row { display: grid; grid-template-columns: repeat(2, 1fr); }
+.contact-choice {
+  flex-direction: row; justify-content: flex-start; text-align: left;
+  gap: var(--s3); padding: var(--s3) var(--s4);
+}
+.contact-avatar {
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: #fff; font-size: 15px; font-weight: 800;
+}
+.fact-choice[aria-pressed="true"] .contact-avatar { background: var(--turquoise-dark); }
+.contact-copy { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.contact-copy .fact-choice-selected { min-height: 16px; }
+
+@media (max-width: 700px) {
+  .app-header { padding: var(--s4); }
+  .text-size { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .text-size-label { margin-bottom: 0; }
+  .quick-templates { grid-template-columns: 1fr; }
+  .quick-template { min-height: 72px; }
+  .contact-row { grid-template-columns: 1fr; }
+  .sample-panel { padding: var(--s4); }
+}
+
+/* Website nav header, applied 21 Dec 2026: logo and wordmark left,
+   Text size right, process tabs below inside the same header on
+   desktop. On phone the header stays compact and the process tabs
+   keep floating at the bottom. The logo image is only scaled down
+   proportionally, never cropped, trimmed, or redrawn. No fake menu,
+   no profile icon, no login. */
+.site-header {
+  display: block; padding: 0; overflow: hidden;
+}
+.nav-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s4); padding: var(--s3) var(--s5);
+  border-bottom: 2px solid var(--mist);
+}
+.site-header .brand { min-height: 56px; gap: var(--s2); }
+.site-header .brand-mark { width: 56px; height: 56px; object-fit: contain; }
+.site-header .text-size { display: flex; align-items: center; gap: var(--s3); }
+.site-header .text-size-label { margin-bottom: 0; }
+.header-intro { padding: var(--s4) var(--s5) var(--s5); }
+.header-intro .tagline { margin-top: 0; }
+.header-intro .mode-line { margin-top: var(--s3); }
+.site-header .tabbar { margin: 0; border-bottom: 0; }
+
+@media (max-width: 700px) {
+  body { padding-top: var(--s4); }
+  .nav-bar { padding: var(--s2) var(--s3); gap: var(--s2); }
+  .site-header .brand { min-height: 48px; gap: var(--s1); }
+  .site-header .brand-mark { width: 48px; height: 48px; }
+  .site-header h1 { font-size: 21px; }
+  .site-header .text-size { width: auto; justify-content: flex-end; gap: var(--s2); }
+  .site-header .text-size-label { display: none; }
+  .site-header .text-size-control button {
+    min-height: 48px; min-width: 46px; padding: var(--s2);
+  }
+  .site-header #textSizeValue { min-width: 42px; font-size: 13px; }
+  .header-intro { padding: var(--s3) var(--s4) var(--s4); }
+  .header-intro .tagline { font-size: calc(15px * var(--text-scale)); }
+  .header-intro .limits { font-size: calc(13px * var(--text-scale)); }
+  .header-intro .mode-line { margin-top: var(--s2); font-size: 13px; }
+  .site-header .tabbar { border: 2px solid var(--stone); }
+}
+
+/* Professional product polish, 21 Dec 2026: clearer hierarchy,
+   consistent spacing and alignment, firmer typography, no decorative
+   filler. Logo image untouched, only proportional dimension. */
+body { padding-top: var(--s5); }
+.site-header {
+  border-color: var(--mist-hover);
+}
+.nav-bar { padding: var(--s4) var(--s5); }
+.site-header .brand { gap: var(--s3); }
+.site-header h1 { font-size: 24px; letter-spacing: -0.025em; }
+.site-header .text-size-label {
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.site-header .text-size-control {
+  background: var(--paper); border-color: var(--mist-hover);
+  border-radius: var(--r-pill); padding: var(--s1);
+}
+.site-header .text-size-control button {
+  border-radius: var(--r-pill); font-size: 15px;
+}
+.header-intro {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  column-gap: var(--s6); row-gap: var(--s1);
+  align-items: start; padding: var(--s5);
+}
+.header-intro .tagline {
+  grid-row: span 2; font-size: calc(19px * var(--text-scale));
+  line-height: 1.35; letter-spacing: -0.01em; max-width: 22ch;
+}
+.header-intro .limits { margin-top: 2px; line-height: 1.45; }
+.header-intro .mode-line { margin-top: var(--s1); line-height: 1.45; }
+.site-header .tab { min-height: 56px; padding-inline: var(--s5); }
+.site-header .tab .tab-label { font-size: 15px; letter-spacing: 0.01em; }
+.site-header .tab .tab-state { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+main > section { margin-top: var(--s7); }
+.step-line { letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.lede { line-height: 1.45; }
+.doors { margin-top: var(--s5); }
+.door { min-height: 208px; border-color: var(--ink-soft); }
+.door-icon svg { width: 56px; height: 56px; }
+.door-label { font-size: calc(24px * var(--text-scale)); }
+.sample-panel { border-color: var(--mist-hover); }
+.quick-template { min-height: 88px; }
+
+@media (max-width: 700px) {
+  body { padding-top: var(--s4); }
+  .nav-bar { padding: var(--s2) var(--s3); }
+  .site-header .brand { gap: var(--s2); }
+  .site-header h1 { font-size: 21px; }
+  .header-intro { display: block; padding: var(--s3) var(--s4) var(--s4); }
+  .header-intro .tagline { max-width: none; font-size: calc(15px * var(--text-scale)); }
+  .header-intro .limits { margin-top: var(--s1); }
+  .door { min-height: 168px; }
+  main > section { margin-top: var(--s6); }
+}
+
+/* Visual audit fixes, 21 Dec 2026: door icon on the same left axis
+   as its label, floating tab state never clipped on phone. */
+.door-icon { margin-left: 0; }
+@media (max-width: 700px) {
+  .site-header .tab { padding-inline: 2px; }
+  .site-header .tab .tab-label { font-size: 14px; }
+  .site-header .tab .tab-state { font-size: 11px; letter-spacing: 0.02em; }
+}
+
+/* Intro separated from the nav header, 21 Dec 2026: the header is
+   only logo, wordmark, and Text size like a professional website.
+   Tagline, limits, mode line, and process tabs live in their own
+   panel below it. Tabs stay locked in order, floating on phone. */
+header.site-header { margin-bottom: var(--s4); }
+.site-header .nav-bar { border-bottom: 0; }
+.intro-panel {
+  background: var(--surface); border: 2px solid var(--mist-hover);
+  border-radius: var(--r-container); overflow: hidden;
+}
+.intro-copy {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  column-gap: var(--s6); row-gap: var(--s1);
+  align-items: start; padding: var(--s5);
+}
+.intro-copy .tagline {
+  grid-row: span 2; margin-top: 0;
+  font-size: calc(19px * var(--text-scale));
+  line-height: 1.35; letter-spacing: -0.01em; max-width: 22ch;
+}
+.intro-copy .limits { margin-top: 2px; line-height: 1.45; }
+.intro-copy .mode-line { margin-top: var(--s1); line-height: 1.45; }
+.intro-panel .tabbar { margin: 0; border-bottom: 0; }
+.intro-panel .tab { min-height: 56px; padding-inline: var(--s5); }
+.intro-panel .tab .tab-label { font-size: 15px; letter-spacing: 0.01em; }
+.intro-panel .tab .tab-state {
+  font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+main > section { margin-top: var(--s6); }
+
+@media (max-width: 700px) {
+  .intro-copy { display: block; padding: var(--s3) var(--s4) var(--s4); }
+  .intro-copy .tagline {
+    max-width: none; font-size: calc(15px * var(--text-scale));
+  }
+  .intro-copy .limits {
+    margin-top: var(--s1); font-size: calc(13px * var(--text-scale));
+  }
+  .intro-copy .mode-line { margin-top: var(--s2); font-size: 13px; }
+  .intro-panel .tabbar { border: 2px solid var(--stone); }
+  .intro-panel .tab { padding-inline: 2px; }
+  .intro-panel .tab .tab-label { font-size: 14px; }
+  .intro-panel .tab .tab-state { font-size: 11px; letter-spacing: 0.02em; }
+  main > section { margin-top: var(--s5); }
+}
+
+/* North character adaptation, 21 Dec 2026. Structure and rhythm
+   cloned, no North assets, text, or layout copied. The nested B
+   mark supplied by Sumadi carries the character, the work UI around
+   it steps back: ink navy against the warm light ground, geometric
+   calm, generous white space, one left axis, thin lines, calm card
+   borders, no decorative shadow. Pill stays only for the next main
+   action and the floating process menu. Radius system unchanged.
+   Functional v6 colours unchanged: turquoise sign, navy primary,
+   yellow attention, green confirmed, red recording and risk. */
+body { padding-top: var(--s6); }
+header.site-header {
+  background: transparent; border: 0; border-radius: 0;
+  margin-bottom: 0; overflow: visible;
+}
+.site-header .nav-bar {
+  padding: var(--s2) 0 var(--s4);
+  border-bottom: 1px solid var(--mist-hover);
+}
+.site-header h1 { font-size: 26px; letter-spacing: -0.03em; }
+.wordmark-brief { color: var(--ink-dark); }
+.site-header .text-size-control {
+  background: var(--surface); border: 1px solid var(--mist-hover);
+  border-radius: var(--r-tap);
+}
+.site-header .text-size-control button { border-radius: var(--r-tag); min-height: 48px; min-width: 48px; }
+
+.intro-panel {
+  background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+.intro-copy { display: block; padding: var(--s6) 0 var(--s5); }
+.intro-copy .tagline {
+  font-size: calc(clamp(22px, 3.4vw, 28px) * var(--text-scale));
+  line-height: 1.25; letter-spacing: -0.02em; color: var(--ink-dark);
+  max-width: 34ch; margin: 0;
+}
+.intro-copy .limits { margin-top: var(--s2); font-size: calc(15px * var(--text-scale)); }
+.intro-copy .mode-line { margin-top: var(--s3); font-size: 14px; }
+.intro-panel .tabbar {
+  border-top: 1px solid var(--mist-hover);
+  border-bottom: 1px solid var(--mist-hover);
+}
+.intro-panel .tab { padding-inline: var(--s4); }
+.intro-panel .tab + .tab { border-left: 1px solid var(--mist-hover); }
+.intro-panel .tab.active {
+  background: transparent; color: var(--ink-dark);
+  border-bottom: 3px solid var(--ink); margin-bottom: -1px;
+}
+.intro-panel .tab.active:hover:not(:disabled) { background: var(--mist); color: var(--ink-dark); }
+.intro-panel .tab.done { background: var(--green-bg); color: var(--green); }
+
+main > section { margin-top: var(--s7); }
+.step-line {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 0 0 var(--s3);
+}
+h2 {
+  font-size: calc(clamp(36px, 6vw, 52px) * var(--text-scale));
+  line-height: 1.05; letter-spacing: -0.035em; color: var(--ink-dark);
+}
+.lede { margin-top: var(--s4); max-width: 56ch; }
+.doors { margin-top: var(--s6); }
+.door { border: 1.5px solid var(--ink-soft); min-height: 216px; padding: var(--s5); }
+.sample-panel { border: 1px solid var(--mist-hover); margin-top: var(--s5); }
+.quick-template { border: 1px solid var(--stone); }
+.fact { border: 1px solid var(--stone); }
+.fact.confirmed { border: 2px solid var(--green); }
+.chip { border: 1px solid var(--stone); border-left: 6px solid var(--turquoise); }
+.chip.low { border-color: var(--amber); border-left-color: var(--yellow); }
+.tone-btn { border: 1px solid var(--stone); }
+.tone-btn[aria-pressed="true"] { border: 2px solid var(--ink); }
+.fact-choice { border: 1px solid var(--stone); }
+.fact-choice[aria-pressed="true"] { border-color: var(--ink); }
+input[type="text"], textarea { border-width: 1.5px; }
+.calm-panel { border: 1px solid var(--stone); }
+.clear { border-width: 1.5px; }
+footer { border-top: 1px solid var(--mist-hover); }
+.big-action { border-radius: var(--r-pill); }
+.big-action.secondary, .big-action.danger { border-radius: var(--r-tap); }
+
+@media (max-width: 700px) {
+  body { padding-top: var(--s4); }
+  .site-header .nav-bar { padding: var(--s2) 0 var(--s3); }
+  .site-header h1 { font-size: 21px; }
+  .intro-copy { padding: var(--s5) 0 var(--s4); }
+  .intro-copy .tagline { font-size: calc(20px * var(--text-scale)); }
+  .intro-copy .limits { font-size: calc(13px * var(--text-scale)); }
+  .intro-panel .tabbar {
+    border: 2px solid var(--stone); border-radius: var(--r-pill);
+  }
+  .intro-panel .tab { padding-inline: 2px; }
+  .intro-panel .tab + .tab { border-left: 0; }
+  .intro-panel .tab.active {
+    background: var(--ink); color: #fff; border-bottom: 0; margin-bottom: 0;
+  }
+  .intro-panel .tab.active:hover:not(:disabled) { background: var(--ink-dark); color: #fff; }
+  main > section { margin-top: var(--s6); }
+  .door { min-height: 168px; }
+}
+
+/* North plus 4 jurus, applied 21 Dec 2026 on Sumadi verdict.
+   Glyphs: one accent discipline and a bold stage title. Shelby: one
+   memorable motif, four turquoise signing frame corners. Capacities:
+   Facts as labelled rows, restrained colour. Ulysses: Text and Draft
+   as a quiet white editor sheet, replacing the black caption box.
+   One font family only in the whole app. Hierarchy comes from size,
+   weight, spacing, and tracking, never a second family for titles,
+   labels, mono, or serif. Weight scale is disciplined: 800 only for
+   the stage title and the next primary action, 700 for the wordmark,
+   tagline, door labels, fact questions, and tone names, 600 for small
+   uppercase labels, tabs, choices, and status words, 500 for lede and
+   read back text, 400 for body copy and quiet descriptions. Bold is
+   only for what the eye must catch first. The logo image supplied by
+   Sumadi is untouched, only scaled proportionally. Functional colours
+   stay: turquoise sign, navy primary, yellow attention, green
+   confirmed, red recording and risk. Status is word plus icon. */
+body, button, input, textarea { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { font-weight: 400; }
+h1 { font-weight: 700; }
+.wordmark-brief, .wordmark-hands { color: var(--ink-dark); }
+.intro-copy .tagline { font-weight: 700; }
+.intro-copy .limits { font-weight: 400; }
+.mode-line { color: var(--ink-soft); font-weight: 600; }
+.step-line { color: var(--ink-soft); font-weight: 600; }
+h2 {
+  font-size: calc(clamp(40px, 6.4vw, 58px) * var(--text-scale));
+  line-height: 1.04; letter-spacing: -0.035em; font-weight: 800;
+}
+h3 { font-weight: 700; }
+.lede { font-weight: 500; }
+.hint, .privacy, footer, .template-line { font-weight: 400; }
+button { font-weight: 600; }
+.big-action { font-weight: 800; }
+.big-action.secondary, .big-action.danger { font-weight: 700; }
+label { font-weight: 600; }
+.text-size-label { font-weight: 600; }
+#textSizeValue { font-weight: 600; }
+.tab .tab-label { font-weight: 600; }
+.tab .tab-state { font-weight: 600; }
+.panel-tag { color: var(--ink); background: var(--mist); font-weight: 600; }
+.sample-copy p { font-weight: 400; }
+.quick-template-name { font-weight: 700; }
+.quick-template-hint { font-weight: 400; }
+.privacy-status { font-weight: 500; }
+.frame-hint { font-weight: 600; }
+.light-hint { font-weight: 600; }
+.wait-stages { font-weight: 600; }
+.wait-note strong { font-weight: 700; }
+
+/* Shelby motif: the same four turquoise corners, same size and
+   weight, on both sign doors and the sample panel. This is the one
+   accent. Turquoise is spent nowhere else outside the logo image,
+   the camera signing space, and the wait indicator. */
+.door::before, .door::after { content: none; }
+.door { padding: 40px 36px 44px; }
+.corner {
+  position: absolute; width: 34px; height: 34px;
+  border: 0 solid var(--turquoise); pointer-events: none;
+}
+.corner.tl { top: 10px; left: 10px; border-top-width: 5px; border-left-width: 5px; border-top-left-radius: 14px; }
+.corner.tr { top: 10px; right: 10px; border-top-width: 5px; border-right-width: 5px; border-top-right-radius: 14px; }
+.corner.bl { bottom: 10px; left: 10px; border-bottom-width: 5px; border-left-width: 5px; border-bottom-left-radius: 14px; }
+.corner.br { bottom: 10px; right: 10px; border-bottom-width: 5px; border-right-width: 5px; border-bottom-right-radius: 14px; }
+.sample-panel { position: relative; padding: 36px; }
+.door-label { font-weight: 700; }
+.door-hint { font-weight: 400; }
+
+/* Ulysses editor sheet for Text. Narrow measure, white page,
+   generous leading, quiet chrome. Phrase rows, not chips. */
+.editor-sheet {
+  max-width: 660px; margin-top: var(--s5); background: var(--surface);
+  border: 1px solid var(--mist-hover); border-radius: var(--r-container);
+  padding: var(--s6) var(--s6) var(--s5);
+}
+.source-line {
+  color: var(--ink-soft); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--s4);
+}
+.text-editor h3 { margin-top: 0; }
+.text-editor .hint { line-height: 1.6; }
+.chips { gap: 0; margin: var(--s4) 0 var(--s5); }
+.chip {
+  background: transparent; border: 0; border-bottom: 1px solid var(--mist);
+  border-radius: 0; min-height: 56px; padding: var(--s3) var(--s1);
+  font-weight: 500; align-items: baseline;
+}
+.chip:hover:not(:disabled) { background: var(--paper); }
+.chip.low { background: var(--amber-bg); border-bottom: 2px solid var(--yellow); }
+.chip-hand { display: none; }
+.chip .chip-text {
+  font-size: calc(20px * var(--text-scale)); font-weight: 500; line-height: 1.65;
+}
+.chip .chip-warn { color: var(--amber); font-size: 16px; font-weight: 700; }
+.chip .chip-check-label { font-weight: 600; }
+.chip .chip-conf { font-weight: 600; }
+.chip .chip-edit { color: var(--slate); }
+.chip-edit-row { padding: var(--s3) 0; border-bottom: 1px solid var(--mist); }
+.banner { font-weight: 600; }
+
+/* Capacities fact rows. Kicker column, question and controls in the
+   main column, status word on the right, hairline dividers, colour
+   only where it means something. */
+#facts { margin-top: var(--s5); border-top: 2px solid var(--ink); }
+.fact, .fact.confirmed {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: var(--s4); align-items: start;
+  border: 0; border-bottom: 1px solid var(--mist-hover); border-radius: 0;
+  background: transparent; padding: var(--s5) var(--s1); margin: 0;
+}
+.fact.confirmed { background: transparent; }
+.fact-kicker {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--slate); padding-top: 7px;
+}
+.fact-main { min-width: 0; }
+.fact .fact-q {
+  font-size: calc(20px * var(--text-scale)); font-weight: 700;
+  line-height: 1.3; color: var(--ink-dark); margin: 0;
+}
+.fact-status {
+  flex: none; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border-radius: var(--r-tag); padding: var(--s1) var(--s2);
+}
+.fact-status.todo { color: var(--ink-soft); background: var(--mist); }
+.fact-status.confirmed { color: var(--green); background: var(--green-bg); }
+.fact-status.risk { color: var(--red-dark); background: var(--red-bg); border: 2px solid var(--red); }
+.fact .risk { font-weight: 600; }
+.fact-choices-label { font-weight: 600; letter-spacing: 0.04em; }
+.fact-choice { border-radius: var(--r-pill); min-height: 52px; font-weight: 600; }
+.fact-choice.contact-choice { border-radius: var(--r-tap); min-height: 60px; }
+.fact-choice-name { font-weight: 600; }
+.fact-choice-selected { font-weight: 600; }
+.contact-avatar { font-weight: 700; }
+.fact input[type="text"] {
+  background: var(--surface); font-weight: 500; line-height: 1.55;
+}
+.confirm-btn { width: auto; min-height: 56px; margin-top: var(--s4); font-weight: 700; padding-inline: var(--s5); }
+.gate { font-weight: 600; }
+.refuse-box, .clarify-box { font-weight: 500; }
+.clarify-box p { font-weight: 700; }
+
+/* Ulysses tone rows and Draft white sheet. The black caption box is
+   gone on Sumadi verdict. Subject and body share one quiet page. */
+.tone-grid {
+  display: block; max-width: 660px; margin: var(--s5) 0;
+  border-top: 1px solid var(--mist-hover);
+}
+.tone-btn {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: baseline; gap: var(--s4); width: 100%; min-height: 64px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--mist-hover);
+  border-radius: 0; padding: var(--s3) var(--s2);
+}
+.tone-btn:hover:not(:disabled) { background: var(--surface); }
+.tone-btn[aria-pressed="true"] {
+  border: 0; border-bottom: 1px solid var(--mist-hover);
+  background: var(--surface); border-left: 4px solid var(--ink);
+}
+.tone-name { font-weight: 700; color: var(--ink-dark); }
+.tone-example { font-weight: 400; font-style: italic; line-height: 1.55; }
+.tone-selected { font-weight: 600; color: var(--ink); }
+.draft-sheet label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--slate); margin: 0;
+}
+.draft-sheet label + label { margin-top: var(--s5); }
+.draft-sheet input[type="text"], .draft-sheet textarea#draftBody {
+  width: 100%; background: transparent; color: var(--ink-dark);
+  border: 0; border-bottom: 2px solid var(--mist-hover); border-radius: 0;
+  padding: var(--s2) 0; margin-top: var(--s1); caret-color: var(--ink);
+}
+.draft-sheet input[type="text"] {
+  min-height: 56px; font-size: calc(20px * var(--text-scale));
+  font-weight: 700; line-height: 1.4;
+}
+.draft-sheet textarea#draftBody {
+  font-size: calc(20px * var(--text-scale)); font-weight: 400;
+  line-height: 1.75; resize: vertical; min-height: 280px;
+}
+.draft-sheet input:focus, .draft-sheet textarea:focus {
+  outline: 3px solid var(--ink); outline-offset: 3px; border-bottom-color: var(--ink);
+}
+.clear { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .fact, .fact.confirmed { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2) var(--s3); }
+  .fact-kicker { grid-column: 1; padding-top: 0; }
+  .fact-status { grid-column: 2; grid-row: 1; }
+  .fact-main { grid-column: 1 / -1; }
+  .editor-sheet { padding: var(--s5) var(--s4); }
+  .tone-btn { grid-template-columns: 92px minmax(0, 1fr) auto; gap: var(--s3); }
+}
+@media (max-width: 700px) {
+  h2 { font-size: calc(40px * var(--text-scale)); }
+  .door { padding: 36px 32px 40px; }
+  .sample-panel { padding: 32px var(--s4); }
+  .confirm-btn { width: 100%; }
+}
+@media (max-width: 400px) {
+  .fact, .fact.confirmed { padding-inline: 0; }
+  .tone-btn { grid-template-columns: 1fr auto; }
+  .tone-example { grid-column: 1 / -1; }
+}
+
+/* Visual audit fixes after North jurus: tone example sits in the
+   middle column beside its name, selected word stays right. Phrase
+   rows keep text, Check, confidence, and edit on one calm line. */
+.tone-example { grid-column: 2; grid-row: 1; }
+.tone-selected { grid-column: 3; grid-row: 1; }
+.chip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; }
+.chip .chip-text { min-width: 0; }
+@media (max-width: 400px) {
+  .tone-example { grid-column: 1 / -1; grid-row: 2; }
+  .tone-selected { grid-column: 2; grid-row: 1; }
+  .chip { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .chip .chip-warn { display: none; }
+}
+@media (max-width: 700px) {
+  .draft-sheet input[type="text"] { font-size: calc(18px * var(--text-scale)); }
+}
+
+/* Smaller header logo, 21 Dec 2026: Sumadi supplied image stays
+   untouched, including its padding, only proportional dimension is
+   reduced. Wordmark steps down slightly so the nav hierarchy stays
+   balanced against Text size. */
+.site-header .brand { min-height: 44px; gap: var(--s2); }
+.site-header .brand-mark { width: 44px; height: 44px; object-fit: contain; }
+.site-header h1 { font-size: 23px; }
+@media (max-width: 700px) {
+  .site-header .brand { min-height: 38px; gap: var(--s2); }
+  .site-header .brand-mark { width: 38px; height: 38px; }
+  .site-header h1 { font-size: 20px; }
+}
+
+/* Rounded logo corners, 21 Dec 2026: Sumadi asked for a slight
+   radius on the logo box to match the theme. Source image and its
+   padding stay untouched, only the displayed corners are rounded. */
+.site-header .brand-mark { border-radius: 8px; }
+@media (max-width: 700px) {
+  .site-header .brand-mark { border-radius: 7px; }
+}
+
+/* Frame B logo restored, 21 Dec 2026: Sumadi chose Flaky Frame B
+   with thinner turquoise corners, stroke 6 instead of 8. Mark is
+   transparent, so no box radius. Size stays 44px desktop, 38px phone. */
+.site-header .brand-mark { border-radius: 0; }
+
+/* Limits note above sample panel, 21 Dec 2026: Sumadi moved it out
+   of the tagline block so it reads as a note, not a tagline. */
+.limits-note { margin: var(--s5) 0 var(--s3); font-size: 14px; }
+
+/* Doors middle center, 21 Dec 2026: Sumadi asked icon, title, and
+   hint all centered horizontally and vertically inside each sign
+   door. Turquoise corners stay pinned to the card corners. Sample
+   panel stays left aligned, it holds the template cards. */
+.door {
+  align-items: center; justify-content: center;
+  text-align: center; gap: var(--s4);
+}
+.door-icon { margin: 0; }
+.door-copy { text-align: center; }
+
+
+/* Record bug fix 21 Dec 2026: hidden must win over author display rules */
+[hidden] { display: none !important; }
+
+/* Sign this part, one fact at a time. Turquoise is sign only, navy is
+   the action, words carry the meaning, never colour alone. */
+.sign-part-btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  min-height: 52px; margin-top: var(--s4); padding-inline: var(--s5);
+  border: 2px solid var(--turquoise-dark); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--turquoise-dark);
+  font-weight: 700;
+}
+.sign-part-btn svg { width: 24px; height: 24px; flex: none; }
+.sign-part-btn:hover:not(:disabled) { background: var(--mist); }
+.sign-part-panel {
+  margin-top: var(--s3); padding: var(--s4);
+  border: 2px solid var(--stone); border-radius: var(--r-container);
+  background: var(--surface);
+}
+.sign-part-hint { margin: 0 0 var(--s3); font-weight: 500; line-height: 1.55; }
+.sign-part-preview { width: 100%; max-height: 320px; border-radius: var(--r-tap); background: #000; margin-bottom: var(--s3); }
+.sign-part-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sign-part-action { min-height: 52px; border-radius: var(--r-pill); font-weight: 700; }
+.sign-part-status { margin: var(--s3) 0 0; font-weight: 600; line-height: 1.55; }
+
+/* Confirm all safe facts, locked 31 Dec 2026. One sticky fast button
+   under the optional hint, no duplicate at the bottom. Risk facts
+   still need the user's own check. */
+.confirm-all-bar {
+  position: sticky; top: 12px; z-index: 20;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: var(--surface, #fff); border: 1px solid var(--stone);
+  border-radius: var(--r-card, 18px);
+  padding: 14px 18px; margin: 0 0 22px;
+  box-shadow: 0 10px 28px rgba(22, 50, 79, .10);
+}
+.confirm-all-btn {
+  border: 0; background: var(--ink); color: #fff;
+  font-weight: 800; font-size: calc(18px * var(--text-scale, 1));
+  min-height: 58px; padding: 12px 30px; border-radius: var(--r-pill);
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+}
+.confirm-all-btn:hover:not(:disabled) { background: var(--ink-dark); }
+.confirm-all-btn:disabled { background: var(--green); cursor: default; opacity: 1; }
+.confirm-all-count {
+  background: var(--turquoise); color: #fff; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 700; padding: 2px 10px;
+}
+.confirm-all-btn:disabled .confirm-all-count { display: none; }
+.confirm-all-note {
+  color: var(--ink-soft); font-size: 15px; margin: 0; flex: 1 1 220px;
+}
+.confirm-all-note strong { color: var(--red-dark); font-weight: 700; }
+.sign-part-optional { color: var(--ink-soft); font-weight: 500; font-size: 14px; }
+@media (max-width: 700px) {
+  .confirm-all-bar { top: 8px; padding: 14px; gap: 10px; }
+  .confirm-all-btn { width: 100%; justify-content: center; min-height: 60px; }
+  .confirm-all-note { flex-basis: 100%; text-align: center; font-size: 14px; }
+}
+
+/* Health meaning tap choices, 31 Dec 2026. Fix a Risk negation by
+   tapping what you mean, not by typing a full English sentence. */
+.meaning-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.fact-choice.meaning-choice {
+  align-items: flex-start; justify-content: center; text-align: left;
+  border-radius: var(--r-tap); min-height: 60px; padding: 14px 18px;
+}
+.meaning-choice .fact-choice-name { line-height: 1.35; }
+.type-last-resort {
+  margin: var(--s4) 0 var(--s2); color: var(--ink-soft);
+  font-size: 14px; font-weight: 500;
+}
+@media (max-width: 700px) {
+  .meaning-row { grid-template-columns: 1fr; }
+}

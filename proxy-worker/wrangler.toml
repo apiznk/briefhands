@@ -1,0 +1,22 @@
+# Briefhands proxy Worker, prepared locally 21 Dec 2026, NOT deployed.
+# Deploy stays 29 to 30 Dec 2026. The KV namespace id below is a
+# placeholder on purpose: create the real namespace on deploy day and
+# replace it then, so nobody can deploy this file by accident.
+# The Secret key is never written here, it goes in as a secret
+# binding named SIGN_SPEAK_API_KEY on deploy day.
+
+name = "briefhands-proxy"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+PROXY_ENABLED = "true"
+RATE_LIMIT = "6"
+DAILY_CREATE_CAP = "50"
+# ALLOWED_ORIGIN is set on deploy day to the exact frontend origin,
+# no wildcard. MAX_BODY_BYTES defaults to 12 MB in code.
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "REPLACE_WITH_REAL_KV_NAMESPACE_ID_ON_DEPLOY_DAY"

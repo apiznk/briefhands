@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefhands: sign what you want to say</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/briefhands-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/briefhands-favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/briefhands-apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header site-header">
+  <div class="nav-bar">
+    <!-- Logo supplied by Sumadi, white on turquoise variant, see assets/README.md.
+         The image itself is never cropped, trimmed, or redrawn, only scaled down. -->
+    <div class="brand" aria-label="Briefhands"><img class="brand-mark" src="assets/briefhands-logo-mark.png" alt="" width="44" height="44"><h1><span class="wordmark-brief">Brief</span><span class="wordmark-hands">hands</span></h1></div>
+    <div class="text-size" role="group" aria-label="Text size">
+      <span class="text-size-label" id="textSizeLabel">Text size</span>
+      <div class="text-size-control">
+        <button id="textSmallerBtn" type="button" aria-label="Make text smaller" aria-describedby="textSizeLabel textSizeValue">A-</button>
+        <span id="textSizeValue" aria-live="polite">17px</span>
+        <button id="textLargerBtn" type="button" aria-label="Make text larger" aria-describedby="textSizeLabel textSizeValue">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="intro-panel" aria-label="About Briefhands and your progress">
+  <div class="intro-copy">
+    <p class="tagline">Sign it. Check the facts. Send it yourself.</p>
+    <p class="mode-line" id="modeBadge">Checking live transcription...</p>
+  </div>
+  <nav class="tabbar" aria-label="Progress">
+  <button type="button" class="tab active" data-tab="sign" aria-current="step"><span class="tab-icon" aria-hidden="true"></span><span class="tab-label">Sign</span><span class="tab-state">Now</span></button>
+  <button type="button" class="tab locked" data-tab="text" disabled aria-disabled="true"><span class="tab-icon" aria-hidden="true"></span><span class="tab-label">Text</span><span class="tab-state">Locked</span></button>
+  <button type="button" class="tab locked" data-tab="facts" disabled aria-disabled="true"><span class="tab-icon" aria-hidden="true"></span><span class="tab-label">Facts</span><span class="tab-state">Locked</span></button>
+  <button type="button" class="tab locked" data-tab="draft" disabled aria-disabled="true"><span class="tab-icon" aria-hidden="true"></span><span class="tab-label">Draft</span><span class="tab-state">Locked</span></button>
+  </nav>
+</section>
+
+<main>
+  <p id="appStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <section id="step1" aria-labelledby="step1-h">
+    <p class="step-line">Step 1 of 4 · Your sign</p>
+    <h2 id="step1-h" tabindex="-1">Sign what you want to say</h2>
+    <p class="lede">Upload a video, or record now. Your words stay yours.</p>
+
+    <div class="doors">
+      <button id="uploadDoor" type="button" class="door"><span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+        <span class="door-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="door-copy"><span class="door-label">Upload video</span><span class="door-hint">Choose a video you already have</span></span>
+      </button>
+      <button id="recordDoor" type="button" class="door"><span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+        <span class="door-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span class="door-copy"><span class="door-label">Record now</span><span class="door-hint">Use your camera here</span></span>
+      </button>
+    </div>
+    <input type="file" id="videoFile" accept="video/*" hidden>
+
+    <p class="limits limits-note">Please note: Briefhands is not a human interpreter. Do not use it for emergencies, medical care, or legal matters.</p>
+    <div class="sample-panel"><span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+      <div class="panel-head">
+        <div class="sample-copy"><h3 class="sample-title">Try a sample</h3><p>Quick sample templates. Tap one to see the flow. Sample text is labelled. It is not your video.</p></div>
+        <span class="panel-tag">Sample</span>
+      </div>
+      <div id="quickTemplates" class="quick-templates" role="group" aria-label="Quick sample templates"></div>
+    </div>
+
+    <div id="uploadPanel" hidden>
+      <video id="uploadPreview" controls playsinline aria-label="Your uploaded video"></video>
+      <p class="privacy-status"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span> Your video is sent to Sign-Speak to get the text. Nothing is kept in this app.</p>
+      <button id="uploadTranscribeBtn" type="button" class="big-action">Get the text</button>
+    </div>
+
+    <div id="recordPanel" hidden>
+      <div id="cameraDenied" class="calm-panel" hidden>
+        <span class="calm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p id="cameraDeniedHeading" tabindex="-1">Camera is off. That is OK.</p>
+        <p>You can upload a video, or try a sample.</p>
+      </div>
+
+      <div id="cameraStage" hidden>
+        <div class="camera-wrap">
+          <video id="cameraPreview" autoplay muted playsinline aria-label="Camera preview"></video>
+          <svg class="silhouette" viewBox="0 0 320 240" aria-hidden="true">
+            <circle cx="160" cy="62" r="34" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>
+            <path d="M96 240c0-52 28-82 64-82s64 30 64 82" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>
+            <circle cx="52" cy="150" r="24" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>
+            <circle cx="268" cy="150" r="24" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>
+          </svg>
+          <div id="recBadge" class="rec-badge" hidden><span class="rec-dot" aria-hidden="true"></span> Recording</div>
+        </div>
+        <p class="frame-hint">Head, body, and both hands inside the lines.</p>
+        <p id="lightHint" class="light-hint" role="status"></p>
+        <p class="privacy-status"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span> Sent to Sign-Speak to get the text. Deleted from this device after.</p>
+
+        <div id="recordControls" class="record-controls">
+          <div class="timer-wrap" aria-hidden="true">
+            <svg class="timer-ring" viewBox="0 0 64 64">
+              <circle class="timer-track" cx="32" cy="32" r="27"></circle>
+              <circle id="timerProgress" class="timer-progress" cx="32" cy="32" r="27"></circle>
+            </svg>
+            <span id="timerText" class="timer-text">0:00</span>
+          </div>
+          <button id="startRecBtn" type="button" class="big-action">Start recording</button>
+          <button id="stopRecBtn" type="button" class="big-action danger" hidden><span class="stop-icon" aria-hidden="true"></span>Stop recording</button>
+        </div>
+        <p class="hint">Up to 1 minute. Short is good.</p>
+      </div>
+
+      <div id="recordedPanel" tabindex="-1" aria-label="Your recording" hidden>
+        <video id="recordedPreview" controls playsinline aria-label="Your recorded video"></video>
+        <p id="recordPrivacy" class="privacy-status"></p>
+        <div class="row">
+          <button id="retakeBtn" type="button" class="secondary big-action">Record again</button>
+          <button id="recordTranscribeBtn" type="button" class="big-action">Get the text</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="liveError" class="banner" role="alert" hidden>
+      <p id="liveErrorText"></p>
+      <button id="liveErrorSampleBtn" type="button" class="secondary">Use a sample instead</button>
+    </div>
+
+  </section>
+
+  <section id="waitPanel" class="wait-panel" aria-live="polite" hidden>
+    <p class="step-line">Step 1 of 4 · Live</p>
+    <h2 id="wait-h" tabindex="-1">Please wait, reading your signs</h2>
+    <p class="lede">Usually 20 to 40 seconds. Keep this page open.</p>
+    <div class="wait-line" aria-hidden="true"><span class="wait-dot"></span><span class="wait-bar" id="waitProgress"><span id="waitBarFill"></span></span></div>
+    <div class="wait-stages" aria-hidden="true"><span>Video sent</span><span class="now">Reading signs</span><span>Words next</span></div>
+    <p id="waitMsg" class="hint">Sending your video safely…</p>
+    <p id="waitElapsed" class="hint" aria-hidden="true"></p>
+    <p class="wait-note"><strong>Still working.</strong> We do not show a percent because the service does not give one.</p>
+  </section>
+
+  <section id="stepText" aria-labelledby="stepText-h" hidden>
+    <p class="step-line">Step 2 of 4 · Text</p>
+    <h2 id="stepText-h" tabindex="-1">Check the text</h2>
+    <div id="transcriptPanel" class="editor-sheet text-editor" hidden>
+      <p class="source-line" id="transcriptSource"></p>
+      <div id="uncertaintyBanner" class="banner" role="alert" hidden></div>
+      <h3 id="yourWordsHeading" tabindex="-1">Your words</h3>
+      <p class="hint">Tap a part to fix it. <span class="warn-inline" aria-hidden="true">&#9650;</span> <strong>Check</strong> means: look at this part again.</p>
+      <div id="phrases" class="chips"></div>
+      <button id="toFactsBtn" type="button" class="big-action" disabled>Next: check facts</button>
+    </div>
+  </section>
+
+  <section id="step2" aria-labelledby="step2-h" hidden>
+    <p class="step-line">Step 3 of 4 · Facts</p>
+    <h2 id="step2-h" tabindex="-1">Check the facts</h2>
+    <p class="hint">Check each fact. Tap Confirm if it is right. Sign this part only if a fact is wrong or empty.</p>
+    <div class="confirm-all-bar">
+      <button id="confirmAllSafeBtn" type="button" class="confirm-all-btn" aria-describedby="confirmAllSafeNote" disabled>Confirm all safe facts <span id="confirmAllSafeCount" class="confirm-all-count">0</span></button>
+      <p id="confirmAllSafeNote" class="confirm-all-note"><strong>Risk facts still need your check.</strong> Names, dates, numbers, and negations are never confirmed for you.</p>
+    </div>
+    <p class="template-line">Message type: <strong id="templateLabel"></strong></p>
+    <div id="refuseBox" class="refuse-box" role="alert" hidden></div>
+    <div id="clarifyBox" class="clarify-box" hidden></div>
+    <div id="facts"></div>
+    <p id="gateMessage" class="gate" role="status"></p>
+    <button id="toToneBtn" type="button" class="big-action" disabled>Next: write</button>
+  </section>
+
+  <section id="step3" aria-labelledby="step3-h" hidden>
+    <p class="step-line">Step 4 of 4 · Draft</p>
+    <h2 id="step3-h" tabindex="-1">Pick how it sounds</h2>
+    <div id="tones" class="tone-grid" role="group" aria-label="Choose your tone"></div>
+    <button id="draftBtn" type="button" class="big-action">Write my message</button>
+    <div class="editor-sheet draft-sheet">
+      <label>Subject
+        <input type="text" id="draftSubject">
+      </label>
+      <label>Your message. You can edit it.
+        <textarea id="draftBody" rows="9"></textarea>
+      </label>
+    </div>
+    <p id="factCheck" class="gate bad">&#9650; Check: write your message first. Copy and Save as file unlock when the fact check is clean.</p>
+    <div class="row">
+      <button id="copyBtn" type="button" class="big-action" disabled aria-describedby="factCheck">Copy</button>
+      <button id="downloadBtn" type="button" class="secondary big-action" disabled aria-describedby="factCheck">Save as file</button>
+    </div>
+    <p class="privacy">No send button. You send it yourself, from your own app.</p>
+  </section>
+
+  <button id="clearBtn" type="button" class="clear"><span aria-hidden="true">&#128465;</span> Clear everything</button>
+</main>
+
+<footer>
+  <p>Sample clips: FLEURS-ASL, CC BY-SA 4.0, with credit. Your uploaded or recorded video uses live Sign-Speak transcription when the proxy is connected. Try a sample always uses sample text, labelled as sample. Captions for demo videos are not available yet.</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

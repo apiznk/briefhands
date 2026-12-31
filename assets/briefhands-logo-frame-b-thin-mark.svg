@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Briefhands final logo, Frame B with thinner corners, 21 Dec 2026. Corner stroke 6, original concept was 8. -->
+<svg viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Briefhands logo"><g fill="none" stroke="#076b6a" stroke-width="6" stroke-linecap="round">
+<path d="M14 34 V21 Q14 14 21 14 H34"/><path d="M62 14 H75 Q82 14 82 21 V34"/>
+<path d="M82 62 V75 Q82 82 75 82 H62"/><path d="M34 82 H21 Q14 82 14 75 V62"/></g>
+<text x="48" y="67" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="54" font-weight="800" fill="#1d3557">B</text></svg>
